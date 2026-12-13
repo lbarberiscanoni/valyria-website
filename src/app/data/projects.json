@@ -20,10 +20,17 @@
             "designer": "",
             "client": "Sam McClure",
             "project-url": "https://cedar-grove-foundation.vercel.app/",
-            "video-url": "",
+            "video-file": "/demos/cedar-grove-carbon-trust.mp4",
+            "thumbnail": "/demos/cedar-grove-carbon-trust.webp",
+            "video-music": {
+                "title": "A Kind of Hope",
+                "artist": "Scott Buckley",
+                "source": "https://www.scottbuckley.com.au/library/a-kind-of-hope/",
+                "license": "https://creativecommons.org/licenses/by/4.0/"
+            },
             "repo-link": "https://github.com/Valyria-Studios/carbon-trust",
             "client-url": "https://law.stanford.edu/sam-mcclure/",
-            "description": "Cedar Grove partners with leading organizations to acquire the best carbon credits at the best prices. Donations fund projects that save crucial natural ecosystems, repair damage, and protect against future harm. Projects must demonstrate real impact, as measured by strict criteria and expert review. The Foundation holds in credits in the Donor's name.",
+            "description": "Noah Broome built Cedar Grove Foundation’s public site and donation interface. The site explains the foundation’s approach to carbon credits. The walkthrough shows the donation amount and frequency controls and stops before payment.",
             "start_date": "2024-02-10",
             "end_date": "2024-04-20"
         },
@@ -33,10 +40,16 @@
             "designer": "Marina Wei & Ali Kapadia",
             "client": "Net Project",
             "project-url": "https://www.netproject.org/",
-            "video-url": "",
-            "repo-link": "https://github.com/TheNetProject/netprojectapp",
+            "video-file": "/demos/net-project.mp4",
+            "thumbnail": "/demos/net-project.webp",
+            "video-music": {
+                "title": "A Kind of Hope",
+                "artist": "Scott Buckley",
+                "source": "https://www.scottbuckley.com.au/library/a-kind-of-hope/",
+                "license": "https://creativecommons.org/licenses/by/4.0/"
+            },
             "client-url": "https://www.netproject.org/",
-            "description": "The Net Project is a research-informed 501(c)(3) nonprofit dedicated to helping people live meaningful and flourishing lives.",
+            "description": "The Net Project is a research-informed nonprofit focused on helping people lead meaningful lives. The walkthrough tries the reflection cards on the public site and opens the web app’s sign-up page.",
             "start_date": "2024-06-15",
             "end_date": "2024-10-15"
         },
