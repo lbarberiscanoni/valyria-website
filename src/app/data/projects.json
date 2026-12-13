@@ -231,6 +231,15 @@
                 "license": "https://creativecommons.org/licenses/by/4.0/"
             },
             "description": "Shanik Miedreich worked on the Wix Studio redesign for Shamrock Montessori in Bellevue. The site helps families compare age-based programs, explore the curriculum, and find admissions and tour information. The walkthrough shows the school’s current public site."
+        },
+        {
+            "name": "PitchWell",
+            "client": "PitchWell",
+            "developer": "Noah Broome",
+            "project-url": "https://gopitchwell.com/",
+            "case-study-url": "/case-studies/pitchwell",
+            "thumbnail": "/demos/pitchwell.webp",
+            "description": "Valyria’s engineering work on PitchWell includes pitch drafting and review, persona and bio tools, saved contacts and follow-ups, and membership checkout."
         }
     ]
 }

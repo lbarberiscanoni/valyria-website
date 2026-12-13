@@ -10,6 +10,7 @@ export default function ProjectCard({ project, role }) {
   const demo = project["video-url"];
   const videoFile = project["video-file"];
   const music = project["video-music"];
+  const caseStudy = project["case-study-url"];
   const site = project["project-url"];
   const repo = project["repo-link"];
   const preview = thumbnail && (
@@ -58,7 +59,8 @@ export default function ProjectCard({ project, role }) {
           {days !== null && <div><dt>Duration</dt><dd>{days} days</dd></div>}
         </dl>
         <div className="flex flex-wrap gap-3 mt-6">
-          {site && <Button href={site}>{site.includes("figma.com/") ? "View design" : "View live project"}</Button>}
+          {caseStudy && <Button href={caseStudy}>Read case study</Button>}
+          {site && <Button href={site} variant={caseStudy ? "secondary" : "primary"}>{site.includes("figma.com/") ? "View design" : "View live project"}</Button>}
           {demo && !videoFile && <Button href={demo} variant="secondary">Watch demo</Button>}
           {repo && repo !== site && <Button href={repo} variant="secondary">Repository</Button>}
         </div>
