@@ -44,7 +44,7 @@ export default function Services() {
             <div className="border border-gray-200 rounded-lg overflow-hidden ">
               <div className="p-8">
                 <h3 className="heading-xs mb-4">Base</h3>
-                <div className="text-4xl font-bold mb-6">$10,000<span className="text-lg font-normal text-gray-600">/month</span></div>
+                <div className="text-4xl font-bold mb-6">$5,000<span className="text-lg font-normal text-gray-600">/month</span></div>
                 
                 <ul className="space-y-3 mb-8">
                   <li className="flex items-start">
@@ -84,7 +84,7 @@ export default function Services() {
               </div>
               <div className="p-8">
                 <h3 className="heading-xs mb-4">Premium</h3>
-                <div className="text-4xl font-bold mb-6">$15,000<span className="text-lg font-normal text-gray-600">/month</span></div>
+                <div className="text-4xl font-bold mb-6">$10,000<span className="text-lg font-normal text-gray-600">/month</span></div>
                 
                 <ul className="space-y-3 mb-8">
                   <li className="flex items-start">
@@ -121,7 +121,7 @@ export default function Services() {
             <div className="border border-gray-200 rounded-lg overflow-hidden ">
               <div className="p-8">
                 <h3 className="heading-xs mb-4">Advanced</h3>
-                <div className="text-4xl font-bold mb-6">$20,000<span className="text-lg font-normal text-gray-600">/month</span></div>
+                <div className="text-4xl font-bold mb-6">$15,000<span className="text-lg font-normal text-gray-600">/month</span></div>
                 
                 <ul className="space-y-3 mb-8">
                   <li className="flex items-start">
