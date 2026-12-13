@@ -186,11 +186,20 @@
             "description": "PlanterPlan is an ongoing rebuild and modernization of a church-planting project management application. The platform turns a phase-based planning process into structured workflows for project setup, launch timelines, task coordination, team collaboration, reporting, and role-based access. The implementation emphasizes secure Supabase-backed workflows, row-level security, safe schema migration protocols, single-source-of-truth architecture documentation, machine-readable development context, and automated quality gates. Built with React, TypeScript, Supabase, PostgreSQL, Vitest, and Playwright.",
             "start_date": "",
             "end_date": ""
+        },
+        {
+            "name": "CAFO Foster Care Dashboard",
+            "client": "Christian Alliance for Orphans (CAFO)",
+            "project-url": "https://fostercaredata.cafo.org/",
+            "video-file": "/demos/cafo-foster-care-dashboard.mp4",
+            "thumbnail": "/demos/cafo-foster-care-dashboard.webp",
+            "video-music": {
+                "title": "A Kind of Hope",
+                "artist": "Scott Buckley",
+                "source": "https://www.scottbuckley.com.au/library/a-kind-of-hope/",
+                "license": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "description": "More Than Enough helps visitors explore public foster care data across the United States. The dashboard combines national, state, and local metrics with historical trends and a directory of organizations and networks that support children and families."
         }
-
-
-
-
-
     ]
 }
