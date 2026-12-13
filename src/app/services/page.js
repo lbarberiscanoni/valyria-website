@@ -131,7 +131,7 @@ export default function Services() {
           <Grid3Cols>
             <div>
               <h3 className="heading-xs mb-3">Agree on what to build first</h3>
-              <p className="text-body">We talk through who will use the software, what they need, and what would be most useful to tackle first.</p>
+              <p className="text-body">We agree on what to tackle first. When we need to learn more about a workflow, we can interview customers and test ideas with a clickable prototype.</p>
             </div>
             <div>
               <h3 className="heading-xs mb-3">Review work as it takes shape</h3>
