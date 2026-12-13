@@ -8,6 +8,8 @@ export default function ProjectCard({ project, role }) {
   const date = formatProjectDateRange(project);
   const days = getDaysToCompletion(project);
   const demo = project["video-url"];
+  const videoFile = project["video-file"];
+  const music = project["video-music"];
   const site = project["project-url"];
   const repo = project["repo-link"];
   const preview = thumbnail && (
@@ -20,7 +22,27 @@ export default function ProjectCard({ project, role }) {
       <div>
         <h2 className="heading-md">{name}</h2>
         {date && <p className="text-caption mt-3">{date}</p>}
-        {preview && (demo ? (
+        {videoFile ? (
+          <figure className="mt-6">
+            <video
+              aria-label={name + " walkthrough"}
+              className="block w-full"
+              controls
+              playsInline
+              preload="none"
+              poster={thumbnail}
+              src={videoFile}
+            >
+              <a href={videoFile}>Download {name} walkthrough</a>
+            </video>
+            {music && (
+              <figcaption className="text-caption mt-2">
+                Music: <a className="text-link" href={music.source}>{music.title}</a> by {music.artist}.{" "}
+                <a className="text-link" href={music.license}>CC BY 4.0</a>. Excerpt with fades.
+              </figcaption>
+            )}
+          </figure>
+        ) : preview && (demo ? (
           <a href={demo} aria-label={'Watch ' + name + ' demo'} className="block mt-6">{preview}</a>
         ) : <div className="mt-6">{preview}</div>)}
       </div>
@@ -37,7 +59,7 @@ export default function ProjectCard({ project, role }) {
         </dl>
         <div className="flex flex-wrap gap-3 mt-6">
           {site && <Button href={site}>{site.includes("figma.com/") ? "View design" : "View live project"}</Button>}
-          {demo && <Button href={demo} variant="secondary">Watch demo</Button>}
+          {demo && !videoFile && <Button href={demo} variant="secondary">Watch demo</Button>}
           {repo && repo !== site && <Button href={repo} variant="secondary">Repository</Button>}
         </div>
       </div>
