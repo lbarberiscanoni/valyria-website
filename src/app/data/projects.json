@@ -216,6 +216,21 @@
                 "license": "https://creativecommons.org/licenses/by/4.0/"
             },
             "description": "Online ordering is currently unavailable. The live storefront’s catalog and pickup schedule do not load. Emily Chang designed and built this fruit pre-order site for Earth Blessings’ Bay Area pop-ups. The walkthrough shows the pre-order guide, business information, and empty cart as they appear today."
+        },
+        {
+            "name": "Shamrock Montessori",
+            "client": "Shamrock Montessori",
+            "designer": "Shanik Miedreich",
+            "project-url": "https://www.shamrockmh.com/",
+            "video-file": "/demos/shamrock-montessori.mp4",
+            "thumbnail": "/demos/shamrock-montessori.webp",
+            "video-music": {
+                "title": "A Kind of Hope",
+                "artist": "Scott Buckley",
+                "source": "https://www.scottbuckley.com.au/library/a-kind-of-hope/",
+                "license": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "description": "Shanik Miedreich worked on the Wix Studio redesign for Shamrock Montessori in Bellevue. The site helps families compare age-based programs, explore the curriculum, and find admissions and tour information. The walkthrough shows the school’s current public site."
         }
     ]
 }
