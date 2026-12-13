@@ -1,3 +1,4 @@
+import Walkthrough from "./Walkthrough";
 import Image from "next/image";
 import Link from "next/link";
 import Button from "./Button";
@@ -20,22 +21,14 @@ export default function ProjectCard({ project, role }) {
 
   return (
     <article id={projectId(project)} className="project">
-      <div>
+      <header className="project-heading">
         <h2 className="heading-md">{name}</h2>
         {date && <p className="text-caption mt-3">{date}</p>}
+      </header>
+      {(videoFile || preview) && <div>
         {videoFile ? (
-          <figure className="mt-6">
-            <video
-              aria-label={name + " walkthrough"}
-              className="block w-full"
-              controls
-              playsInline
-              preload="none"
-              poster={thumbnail}
-              src={videoFile}
-            >
-              <a href={videoFile}>Download {name} walkthrough</a>
-            </video>
+          <figure>
+            <Walkthrough name={name} src={videoFile} poster={thumbnail} />
             {music && (
               <figcaption className="text-caption mt-2">
                 Music: <a className="text-link" href={music.source}>{music.title}</a> by {music.artist}.{" "}
@@ -44,9 +37,11 @@ export default function ProjectCard({ project, role }) {
             )}
           </figure>
         ) : preview && (demo ? (
-          <a href={demo} aria-label={'Watch ' + name + ' demo'} className="block mt-6">{preview}</a>
-        ) : <div className="mt-6">{preview}</div>)}
-      </div>
+          <a href={demo} aria-label={'Watch ' + name + ' demo'} className="walkthrough block">{preview}<span className="media-play" aria-hidden="true">▶</span></a>
+        ) : caseStudy ? (
+            <Link href={caseStudy} aria-label={'Read the ' + name + ' case study'}>{preview}</Link>
+          ) : <div>{preview}</div>)}
+      </div>}
       <div>
         {description && <p className="text-body mb-6">{description}</p>}
         <dl>

@@ -58,11 +58,17 @@
             "developer": "",
             "designer": "Shanik Miedreich",
             "client": "Cassandra Labs Foundation",
-            "project-url": "https://www.figma.com/design/YpsMtGkNlOwhR0T3MXmA6p/FANTASY-SCOTUS?node-id=0-1&p=f",
-            "video-url": "",
-            "repo-link": "https://www.figma.com/design/YpsMtGkNlOwhR0T3MXmA6p/FANTASY-SCOTUS?node-id=0-1&p=f",
+            "project-url": "https://www.figma.com/proto/YpsMtGkNlOwhR0T3MXmA6p/FANTASY-SCOTUS?node-id=1437-4469&page-id=1412%3A4006&starting-point-node-id=1418%3A4228&scaling=scale-down",
+            "video-file": "/demos/fantasyscotus.mp4",
+            "thumbnail": "/demos/fantasyscotus.webp",
+            "video-music": {
+                "title": "A Kind of Hope",
+                "artist": "Scott Buckley",
+                "source": "https://www.scottbuckley.com.au/library/a-kind-of-hope/",
+                "license": "https://creativecommons.org/licenses/by/4.0/"
+            },
             "client-url": "https://www.cassandra-labs.com/",
-            "description": "A complete redesign of https://fantasyscotus.net/ for the modern world. The Mobile App reworks the research survey to become more like a gamified crowdsourcing mechanism for the outcomes of Supreme Court cases",
+            "description": "Shanik Miedreich designed a mobile prototype for predicting Supreme Court case outcomes. The walkthrough explores its case list, leagues, and leaderboard.",
             "start_date": "2024-01-05",
             "end_date": "2024-04-20"
         },

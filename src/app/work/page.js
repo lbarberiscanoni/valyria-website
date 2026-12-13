@@ -19,7 +19,7 @@ export default function Work() {
         <Container>
           <h1 className="heading-xl mb-6">Our Work</h1>
           <p className="text-body-lg max-w-2xl">
-            Showcasing the innovative projects built by our talented student developers under expert guidance
+            Watch walkthroughs and explore the software and prototypes our teams have built for clients.
           </p>
         </Container>
       </Section>
@@ -38,7 +38,7 @@ export default function Work() {
         <Container size="md">
           <h2 className="heading-md mb-6">Have a project in mind?</h2>
           <p className="text-body-lg max-w-2xl mx-auto mb-8">
-            Let our team of talented student developers bring your vision to life
+            See how we design, build, and improve software with your team.
           </p>
           <Button 
             href="/services" 

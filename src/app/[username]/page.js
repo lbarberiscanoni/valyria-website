@@ -42,7 +42,8 @@ export default function Portfolio() {
   // Find projects for this team member
   const userProjects = sortProjectsByDate(
     projectsData.projects.filter(
-      (project) => teamMember && project.developer === teamMember.name
+      (project) => teamMember && (project.developer === teamMember.name ||
+        project.designer?.split(/\s*(?:&|,)\s*/).includes(teamMember.name))
     )
   );
 
@@ -156,7 +157,7 @@ export default function Portfolio() {
             
             <div className="space-y-16">
               {userProjects.map(project => (
-                <ProjectCard key={project.name} project={project} role={teamMember?.role || "Developer"} />
+                <ProjectCard key={project.name} project={project} role={project.developer === teamMember.name ? teamMember.role || "Developer" : "Designer"} />
               ))}
             </div>
           </Container>

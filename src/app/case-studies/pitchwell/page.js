@@ -1,3 +1,4 @@
+import Walkthrough from "@/components/Walkthrough";
 import Link from "next/link";
 import Button from "@/components/Button";
 import Container from "@/components/Container";
@@ -50,17 +51,7 @@ export default function PitchWellCaseStudy() {
             generating a pitch.
           </p>
           <figure className="max-w-5xl">
-            <video
-              aria-label="PitchWell product walkthrough"
-              className="block w-full"
-              controls
-              playsInline
-              preload="none"
-              poster="/demos/pitchwell.webp"
-              src="/demos/pitchwell.mp4"
-            >
-              <a href="/demos/pitchwell.mp4">Download the walkthrough</a>
-            </video>
+            <Walkthrough name="PitchWell product" src="/demos/pitchwell.mp4" poster="/demos/pitchwell.webp" />
             <figcaption className="text-caption mt-3">
               Music: <a className="text-link" href="https://www.scottbuckley.com.au/library/a-kind-of-hope/">A Kind of Hope</a> by Scott Buckley.{" "}
               <a className="text-link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Excerpt with fades.
