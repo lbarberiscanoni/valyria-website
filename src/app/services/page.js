@@ -25,7 +25,7 @@ const plans = [
       "Plan and prioritize alongside the people who use or run the software",
       "Build, deploy, and iterate within your existing systems",
     ],
-    example: { label: "See the work we shipped inside PitchWell", href: "/case-studies/pitchwell" },
+    example: { label: "See the work we shipped inside PitchWell", href: "/work#pitchwell" },
   },
   {
     name: "Engineering team",

@@ -256,7 +256,13 @@
             "client": "PitchWell",
             "developer": "Noah Broome",
             "project-url": "https://gopitchwell.com/",
-            "case-study-url": "/case-studies/pitchwell",
+            "video-file": "/demos/pitchwell.mp4",
+            "video-music": {
+                "title": "A Kind of Hope",
+                "artist": "Scott Buckley",
+                "source": "https://www.scottbuckley.com.au/library/a-kind-of-hope/",
+                "license": "https://creativecommons.org/licenses/by/4.0/"
+            },
             "thumbnail": "/demos/pitchwell.webp",
             "description": "Valyria’s engineering work on PitchWell includes pitch drafting and review, persona and bio tools, saved contacts and follow-ups, and membership checkout."
         }

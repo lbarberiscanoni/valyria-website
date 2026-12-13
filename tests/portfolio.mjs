@@ -10,9 +10,16 @@ async function visit(path) {
 }
 
 const home = await visit("/");
+const legacy = await fetch(new URL("/case-studies/pitchwell", base), { redirect: "manual" });
+assert.equal(legacy.status, 308);
+assert.equal(new URL(legacy.headers.get("location"), base).href, new URL("/work#pitchwell", base).href);
 const projects = [...home.matchAll(/href="(\/work#[^"]+)"/g)];
 assert.ok(projects.length >= 2, "Featured work should link to specific projects");
 const work = await visit(projects[0][1]);
+const pitchwell = work.match(/<article id="pitchwell"[^>]*>(.*?)<\/article>/s)?.[1];
+assert.ok(pitchwell?.includes('aria-label="Play PitchWell walkthrough"') && pitchwell.includes('/demos/pitchwell.mp4'));
+assert.ok(pitchwell.includes("A Kind of Hope") && pitchwell.includes('href="https://gopitchwell.com/"'));
+assert.ok((await visit("/services")).includes('href="/work#pitchwell"'));
 for (const [, href] of projects) {
   assert.ok(work.includes('id="' + href.split("#")[1] + '"'), href);
 }
