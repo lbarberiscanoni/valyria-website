@@ -4,27 +4,6 @@ import Container from "@/components/Container";
 import { Grid3Cols } from "@/components/Grid";
 import Section from "@/components/Section";
 
-const examples = [
-  {
-    label: "Web apps and team workflows",
-    description: "We modernized PlanterPlan’s planning workflows for timelines, tasks, and team collaboration.",
-    project: "PlanterPlan",
-    href: "/work#planterplan",
-  },
-  {
-    label: "Dashboards and data tools",
-    description: "The More Than Enough dashboard makes national, state, and local foster care data easier to explore.",
-    project: "CAFO Foster Care Dashboard",
-    href: "/work#cafo-foster-care-dashboard",
-  },
-  {
-    label: "AI features in existing products",
-    description: "We improved PitchWell’s AI-assisted drafting and added a second review pass before users receive a draft.",
-    project: "PitchWell",
-    href: "/case-studies/pitchwell",
-  },
-];
-
 const plans = [
   {
     name: "Core",
@@ -35,6 +14,7 @@ const plans = [
       "New features and improvements to existing software",
       "Regular reviews so we can adjust priorities together",
     ],
+    example: { label: "See the planning workflows in PlanterPlan", href: "/work#planterplan" },
   },
   {
     name: "Embedded engineering",
@@ -45,6 +25,7 @@ const plans = [
       "Plan and prioritize alongside the people who use or run the software",
       "Build, deploy, and iterate within your existing systems",
     ],
+    example: { label: "See the work we shipped inside PitchWell", href: "/case-studies/pitchwell" },
   },
   {
     name: "Engineering team",
@@ -55,6 +36,7 @@ const plans = [
       "Capacity to tackle connected features or systems in parallel",
       "A shared plan for priorities, dependencies, and releases",
     ],
+    example: { label: "Explore the CAFO Foster Care Dashboard", href: "/work#cafo-foster-care-dashboard" },
   },
 ];
 
@@ -75,21 +57,6 @@ export default function Services() {
         </Container>
       </Section>
 
-      <Section>
-        <Container>
-          <h2 className="heading-md mb-8">What we build</h2>
-          <Grid3Cols>
-            {examples.map(({ label, description, project, href }) => (
-              <article key={project} className="border-t border-[var(--rule)] pt-5">
-                <h3 className="heading-xs mb-3">{label}</h3>
-                <p className="text-body mb-4">{description}</p>
-                <Link className="text-link" href={href}>{project}</Link>
-              </article>
-            ))}
-          </Grid3Cols>
-        </Container>
-      </Section>
-
       <Section variant="gray">
         <Container>
           <div className="max-w-3xl mb-9">
@@ -100,7 +67,7 @@ export default function Services() {
             </p>
           </div>
           <Grid3Cols>
-            {plans.map(({ name, price, description, includes }) => (
+            {plans.map(({ name, price, description, includes, example }) => (
               <article key={name} className="flex flex-col border border-[var(--rule)] bg-white rounded-lg p-8">
                 <h3 className="heading-xs mb-3">{name}</h3>
                 <p className="text-4xl font-bold mb-5">
@@ -110,15 +77,18 @@ export default function Services() {
                 <ul className="text-body list-disc pl-5 space-y-2 mb-7">
                   {includes.map((item) => <li key={item}>{item}</li>)}
                 </ul>
-                <Button
-                  href="mailto:contact@valyriastudios.com"
-                  variant="secondary"
-                  fullWidth
-                  className="mt-auto"
-                  aria-label={`Discuss ${name}`}
-                >
-                  Discuss this plan
-                </Button>
+                <div className="mt-auto border-t border-[var(--rule)] pt-4">
+                  <Link className="text-link text-body-sm" href={example.href}>{example.label}</Link>
+                  <Button
+                    href="mailto:contact@valyriastudios.com"
+                    variant="secondary"
+                    fullWidth
+                    className="mt-5"
+                    aria-label={`Discuss ${name}`}
+                  >
+                    Discuss this plan
+                  </Button>
+                </div>
               </article>
             ))}
           </Grid3Cols>
@@ -127,21 +97,38 @@ export default function Services() {
 
       <Section>
         <Container>
-          <h2 className="heading-md mb-8">How we work with you</h2>
+          <h2 className="heading-md mb-5">How we work each week</h2>
+          <p className="text-body-lg max-w-3xl mb-8">
+            In a weekly working session, we try ideas, review what shipped, and decide what to improve next.
+          </p>
           <Grid3Cols>
             <div>
-              <h3 className="heading-xs mb-3">Agree on what to build first</h3>
-              <p className="text-body">We agree on what to tackle first. When we need to learn more about a workflow, we can interview customers and test ideas with a clickable prototype.</p>
+              <h3 className="heading-xs mb-3">Start with a prototype</h3>
+              <p className="text-body">
+                Use AI coding tools to prototype an idea yourself, or make one with us. Either way,
+                we can try a real workflow together and see what’s worth building.
+              </p>
             </div>
             <div>
-              <h3 className="heading-xs mb-3">Review work as it takes shape</h3>
-              <p className="text-body">We share designs and working software along the way so you can give feedback while it can still shape the build.</p>
+              <h3 className="heading-xs mb-3">Design around the work</h3>
+              <p className="text-body">
+                We talk to the people who will use the software and design around the job they need
+                to do. That helps us decide which parts of the prototype belong in the product.
+              </p>
             </div>
             <div>
-              <h3 className="heading-xs mb-3">Keep improving what ships</h3>
-              <p className="text-body">As people use the software, we work with you to decide what to refine and what to build next.</p>
+              <h3 className="heading-xs mb-3">Build in small releases</h3>
+              <p className="text-body">
+                We ship a useful piece at a time. At the next session we look at how people use it
+                and decide what to refine or build next.
+              </p>
             </div>
           </Grid3Cols>
+          <p className="text-body-lg max-w-3xl mt-9">
+            Over time, those releases add up to a bespoke operating system for your business. The
+            goal is for the software to pay for itself by helping your team follow up faster, serve
+            more customers, and grow revenue.
+          </p>
         </Container>
       </Section>
 
