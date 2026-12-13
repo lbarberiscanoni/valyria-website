@@ -1,10 +1,10 @@
 // src/app/work/page.js
-import Link from 'next/link';
+
 import projectsData from "@/app/data/projects.json";
 import Section from "@/components/Section";
 import Container from "@/components/Container";
 import Button from "@/components/Button";
-import { Grid2Cols } from "@/components/Grid";
+
 import ProjectCard from "@/components/ProjectCard";
 import { sortProjectsByDate } from "@/lib/projects";
 
@@ -27,18 +27,9 @@ export default function Work() {
       {/* Projects Section */}
       <Section>
         <Container>
-          {projects.map((project, index) => {
-            const slug = project.developer.toLowerCase().replace(/\s+/g, "-");
-            
-            return (
-
-                <div key={index} className="mb-24 last:mb-0">
-                  <ProjectCard project={project} />
-                </div>
-
-
-            );
-          })}
+          {projects.map(project => (
+            <ProjectCard key={project.name} project={project} />
+          ))}
         </Container>
       </Section>
       

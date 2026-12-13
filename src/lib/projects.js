@@ -49,3 +49,7 @@ export function formatProjectDateRange(project) {
 
   return `${startLabel} - ${end.toLocaleDateString("en-US", MONTH_YEAR)}`;
 }
+
+export function projectId(project) {
+  return project.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+}

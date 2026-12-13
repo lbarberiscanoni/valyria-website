@@ -1,3 +1,4 @@
+import Image from "next/image";
 // src/app/team/page.js
 import Link from 'next/link';
 import projectsData from "@/app/data/projects.json";
@@ -34,8 +35,7 @@ export default function Team() {
               <div key={index} className="flex flex-col md:flex-row gap-6">
                 <div className="w-32 h-32 rounded-full bg-gray-200 flex-shrink-0 mx-auto md:mx-0">
                   {leader.image && (
-                    <img 
-                      src={leader.image} 
+                    <Image width={128} height={128} src={"/" + leader.image.replace(/^\//, "")}
                       alt={leader.name} 
                       className="w-full h-full object-cover rounded-full"
                     />
@@ -97,8 +97,7 @@ export default function Team() {
                   <Card.Body className="p-6">
                     <div className="w-24 h-24 rounded-full bg-gray-200 mx-auto mb-4">
                       {student.image && (
-                        <img 
-                          src={student.image} 
+                        <Image width={96} height={96} src={"/" + student.image.replace(/^\//, "")}
                           alt={student.name} 
                           className="w-full h-full object-cover rounded-full"
                         />

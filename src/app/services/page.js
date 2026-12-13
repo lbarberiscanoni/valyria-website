@@ -41,7 +41,7 @@ export default function Services() {
           
           <Grid3Cols>
             {/* Base Plan */}
-            <div className="border border-gray-200 rounded-lg overflow-hidden hover-scale">
+            <div className="border border-gray-200 rounded-lg overflow-hidden ">
               <div className="p-8">
                 <h3 className="heading-xs mb-4">Base</h3>
                 <div className="text-4xl font-bold mb-6">$10,000<span className="text-lg font-normal text-gray-600">/month</span></div>
@@ -78,7 +78,7 @@ export default function Services() {
             </div>
             
             {/* Premium Plan */}
-            <div className="border-2 border-black rounded-lg overflow-hidden shadow-lg hover-scale relative">
+            <div className="border-2 border-black rounded-lg overflow-hidden shadow-lg  relative">
               <div className="bg-black text-white text-center py-2 text-sm font-medium">
                 MOST POPULAR
               </div>
@@ -118,7 +118,7 @@ export default function Services() {
             </div>
             
             {/* Advanced Plan */}
-            <div className="border border-gray-200 rounded-lg overflow-hidden hover-scale">
+            <div className="border border-gray-200 rounded-lg overflow-hidden ">
               <div className="p-8">
                 <h3 className="heading-xs mb-4">Advanced</h3>
                 <div className="text-4xl font-bold mb-6">$20,000<span className="text-lg font-normal text-gray-600">/month</span></div>
@@ -234,7 +234,7 @@ export default function Services() {
       </Section>
       
       {/* Call to Action */}
-      <Section variant="cta">
+      <Section variant="cta" id="contact">
         <Container size="md">
           <h2 className="heading-md mb-6">Ready to get started?</h2>
           <p className="text-body-lg max-w-2xl mx-auto mb-8">

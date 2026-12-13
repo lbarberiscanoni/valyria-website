@@ -1,122 +1,70 @@
-// src/app/page.js
-import projectsData from "@/app/data/projects.json";
+import Image from "next/image";
 import Link from "next/link";
-import Section from "@/components/Section";
 import Container from "@/components/Container";
 import Button from "@/components/Button";
-import Card from "@/components/Card";
-import { Grid3Cols } from "@/components/Grid";
-import ProjectCard from "@/components/ProjectCard";
-import { sortProjectsByDate } from "@/lib/projects";
+import projectsData from "./data/projects.json";
+import { projectId } from "@/lib/projects";
 
+const featured = [
+  ["PlanterPlan", "Project planning for church teams"],
+  ["AI Advocate", "A bilingual guide to California legislation"],
+  ["Help One Child Survey", "Tablet voting for fundraising events"],
+].map(([name, caption]) => ({
+  project: projectsData.projects.find(project => project.name === name),
+  caption,
+}));
+
+function Arrow() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+      <path d="M4 12h16m-7-7 7 7-7 7" />
+    </svg>
+  );
+}
 
 export default function Home() {
-  const projects = sortProjectsByDate(projectsData.projects);
-
   return (
     <>
-      {/* Hero Section */}
-      <Section variant="hero">
-        <Container>
-          <h1 className="heading-xl mb-6">
-            We build software.
-            <br />
-            We build careers.
-          </h1>
-          <p className="text-body-lg max-w-2xl mb-8">
-            A software studio providing real-world experience to student developers while delivering exceptional products for our clients.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Button href="/services" variant="white">
-              Our Services
-            </Button>
-            <Button 
-              href="/work" 
-              variant="secondary" 
-              className="text-white border-white hover:text-black"
-            >
-              View Our Work
-            </Button>
+      <Container className="intro">
+        <div>
+          <h1>We build software.<br />We build <em>careers.</em></h1>
+          <p>Valyria Studios pairs student developers with experienced engineers to build software for clients.</p>
+          <div className="intro-actions">
+            <Button href="/work">View our work <Arrow /></Button>
+            <Link className="text-link" href="/services">Our services</Link>
           </div>
-        </Container>
-      </Section>
-
-      {/* About Section */}
-      <Section>
-        <Container>
-          <h2 className="heading-md mb-12">Our Unique Approach</h2>
-          
-          <p className="text-body max-w-3xl mb-12">
-            Valyria is a software studio that grew out of a collaboration between{" "}
-            <a 
-              href="https://www.linkedin.com/in/lorenzo-barberis-canonico-612734aa/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-link"
-            >
-              Lorenzo Barberis Canonico
-            </a>{" "}
-            and{" "}
-            <a 
-              href="https://www.linkedin.com/in/ychen/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-link"
-            >
-              Yan Chen
-            </a>
-            , and it has a unique mission: to turn the contract work opportunities that come our way 
-            into part-time jobs and real-world experience to college students studying computer science, {" "}
-            <a 
-              href="https://www.loom.com/share/d17221546a8d417b96f3192bc606d8da?sid=04a27fe3-5a42-4168-b93d-32437f5f20fd" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-link"
-            >
-              many of whom Lorenzo has previously coached in Speech & Debate.
-            </a>
-          </p>
-        </Container>
-      </Section>
-
-      {/* Projects Section */}
-      <Section variant="gray">
-        <Container>
-          <h2 className="heading-md mb-12">Featured Projects</h2>
-          
-          <Grid3Cols>
-            {projects.map((project, index) => {
-              const slug = project.developer.toLowerCase().replace(/\s+/g, "-");
-              
-              return (
-               
-              <ProjectCard key={index} project={project} size="small" />
-
-
-              );
-            })}
-          </Grid3Cols>
-          
-          <div className="mt-12 text-center">
-            <Button href="/work" variant="primary">
-              View All Projects
-            </Button>
+        </div>
+        <Image className="crossing" src="/crossing.webp" alt="" width={1536} height={1024}
+          sizes="(max-width: 800px) 100vw, (max-width: 1280px) 54vw, 680px" preload />
+      </Container>
+      <Container>
+        <section className="selection">
+          <div className="section-title">
+            <h2 className="heading-md">Selected work</h2>
+            <Link href="/work">All projects <Arrow /></Link>
           </div>
-        </Container>
-      </Section>
-
-      {/* Call to Action */}
-      <Section variant="cta">
-        <Container size="md">
-          <h2 className="heading-md mb-6">Ready to bring your idea to life?</h2>
-          <p className="text-body-lg max-w-2xl mx-auto mb-8">
-            Whether you need a complete software solution or expertise in machine learning, we have the team to deliver exceptional results.
-          </p>
-          <Button href="/services" variant="white">
-            Explore Our Services
-          </Button>
-        </Container>
-      </Section>
+          <div className="showcase">
+            {featured.map(({project, caption}) => (
+              <Link key={project.name} href={'/work#' + projectId(project)}>
+                <div className="print">
+                  <Image src={project.thumbnail} width={800} height={500} alt=""
+                    sizes="(max-width: 800px) 85vw, 330px" />
+                </div>
+                <h3>{project.name} <Arrow /></h3>
+                <p>{caption}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+        <section className="story">
+          <h2 className="heading-md">How we started</h2>
+          <div>
+            <p><a href="https://www.linkedin.com/in/lorenzo-barberis-canonico-612734aa/">Lorenzo Barberis Canonico</a> and <a href="https://www.linkedin.com/in/ychen/">Yan Chen</a> started Valyria to turn client projects into paid, part-time work for computer science students.</p>
+            <p>Many of our developers first worked with Lorenzo when he <a href="https://www.loom.com/share/d17221546a8d417b96f3192bc606d8da">coached them in speech and debate</a>.</p>
+            <Link href="/team">Meet the team <Arrow /></Link>
+          </div>
+        </section>
+      </Container>
     </>
   );
 }

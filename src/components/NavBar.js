@@ -1,45 +1,31 @@
-// src/components/NavBar.js
-"use client"
+"use client";
 
 import Link from "next/link";
-import { usePathname } from 'next/navigation';
-import Container from "@/components/Container";
+import { usePathname } from "next/navigation";
+import Container from "./Container";
+
+const links = ["Work", "Team", "Services", "Testimonials"];
 
 export default function NavBar() {
   const pathname = usePathname();
-  
-  const isActive = (path) => {
-    return pathname === path ? 'text-primary font-medium' : 'text-secondary hover:text-primary';
-  };
-
   return (
-    <nav className="py-4 border-b border-gray-200">
-      <Container>
-        <div className="flex-between">
-          {/* Logo */}
-          <Link href="/" className="font-bold text-2xl text-primary">
-            Valyria Studios
-          </Link>
-
-          {/* Navigation Links */}
-          <div className="flex gap-8">
-            <Link href="/" className={`${isActive('/')} transition-colors duration-200`}>
-              Home
-            </Link>
-            <Link href="/work" className={`${isActive('/work')} transition-colors duration-200`}>
-              Work
-            </Link>
-            <Link href="/team" className={`${isActive('/team')} transition-colors duration-200`}>
-              Team
-            </Link>
-            <Link href="/services" className={`${isActive('/services')} transition-colors duration-200`}>
-              Services
-            </Link>
-            <Link href="/testimonials" className={`${isActive('/testimonials')} transition-colors duration-200`}>
-              Testimonials
-            </Link>
-          </div>
+    <nav aria-label="Main">
+      <Container className="masthead">
+        <Link href="/" className="wordmark">
+          <span className="studio-mark" aria-hidden="true" />
+          Valyria Studios
+        </Link>
+        <div className="site-links">
+          {links.map(label => {
+            const href = "/" + label.toLowerCase();
+            return (
+              <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>
+                {label}
+              </Link>
+            );
+          })}
         </div>
+        <Link href="/services#contact" className="inquiry">Get in touch</Link>
       </Container>
     </nav>
   );

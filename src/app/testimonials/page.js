@@ -2,7 +2,7 @@
 import Section from "@/components/Section";
 import Container from "@/components/Container";
 import Button from "@/components/Button";
-import { Grid3Cols } from "@/components/Grid";
+
 import testimonialsData from "@/app/data/testimonials.json";
 
 export default function Testimonials() {
@@ -23,11 +23,11 @@ export default function Testimonials() {
       {/* Testimonials Grid */}
       <Section>
         <Container>
-          <Grid3Cols>
+          <div className="quotes">
             {testimonialsData.testimonials.map((testimonial, index) => (
               <div
                 key={index}
-                className="border border-gray-200 rounded-lg p-8 hover-scale flex flex-col"
+                className="flex flex-col"
               >
                 <p className="text-body-lg mb-6 flex-grow">
                   &ldquo;{testimonial.quote}&rdquo;
@@ -38,7 +38,7 @@ export default function Testimonials() {
                 </div>
               </div>
             ))}
-          </Grid3Cols>
+          </div>
         </Container>
       </Section>
 
